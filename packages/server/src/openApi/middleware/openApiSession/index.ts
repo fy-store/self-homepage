@@ -1,5 +1,5 @@
 import type { Context, Middleware, Next } from 'koa'
-import { DbApiClient } from '@server/db'
+// import { DbApiClient } from '@server/db'
 
 /**
  * 注入 openApi 客户端会话仓库。
@@ -8,7 +8,7 @@ import { DbApiClient } from '@server/db'
  */
 export function openApiSession(): Middleware {
 	return async (ctx: Context, next: Next) => {
-		ctx.openApiClientStore = new DbApiClient({ ctx })
+		// ctx.openApiClientStore = new DbApiClient({ ctx })
 		await next()
 	}
 }
