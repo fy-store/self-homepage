@@ -1,6 +1,6 @@
 ---
 name: uxiu-template-server
-description: 在 uxiu-template monorepo 模板中开发或修改 Node.js/Koa 后端。用于 packages/server 下的 v1 API、路由注册与 404/405 排查、Zod schema、按模块导出的 API 类型、权限处理、数据库 DbFit 模块、SQL、文件存储、中间件和配置任务；要求遵循项目响应协议、接口按请求方法拆分、数据库 schema 校验、软删除、参数化 SQL 与现有模块边界。
+description: 在 uxiu-template monorepo 模板中开发或修改 Node.js/Koa 后端。用于 packages/server 下的 v1 API、路由注册与 404/405 排查、Zod schema、按模块导出的 API 类型、权限处理、数据库 DbFit 模块、SQL、文件存储、中间件和配置任务；要求遵循项目响应协议、接口仅使用 GET/POST 并按请求方法拆分、模块 Router 设置 prefix、数据库 schema 校验、软删除、参数化 SQL 与现有模块边界。
 ---
 
 # Uxiu Template Server
@@ -10,7 +10,7 @@ description: 在 uxiu-template monorepo 模板中开发或修改 Node.js/Koa 后
 ## 工作流程
 
 1. 判断改动属于 API、数据库、common、utils、middleware 还是 config。
-2. 新业务 API 使用目录模块组织：`schema.ts`、`types.ts`、按 HTTP 方法拆分的处理器文件和 `index.ts`。
+2. 新业务 API 使用目录模块组织：`schema.ts`（校验规则）、`types.ts`（接口类型）、按请求方法拆分的处理器文件，以及设置模块 `prefix` 并聚合子路由的 `index.ts`；仅使用 GET 与 POST。
 3. 使用 Zod `safeParse` 校验参数，失败时返回 `defineCheckError(q.error)`。
 4. 将数据库访问放入 `src/db/modules/<module>`，API 处理器只负责校验、权限、流程编排和响应。
 5. 前端需要的 API 类型从各模块 `types.ts` 导出；后端入口不再统一导出类型，前端按具体模块路径 `@server/api/v1/<module>` 导入。
@@ -32,14 +32,16 @@ description: 在 uxiu-template monorepo 模板中开发或修改 Node.js/Koa 后
 
 ## API 要求
 
-- 每个 API 模块目录必须包含 `schema.ts`（Zod 校验规则）和 `types.ts`（通过 `z.infer` 推导的类型）；前端只从该模块导入类型。
-- 处理器按 HTTP 方法拆分文件（`get.ts`、`post.ts`、`put.ts`、`delete.ts` 等）：同一方法的路由注册在同一个文件，例如 `/login/user` 与 `/login/admin` 同为 POST，都放进 `post.ts`。
+- 每个 API 模块目录必须包含 `schema.ts`（Zod 校验规则）和 `types.ts`（通过 `z.infer` 推导的接口类型，供前端等其他使用方按模块路径导入）。
+- 处理器按请求方法拆分文件，且仅使用 `get.ts` 与 `post.ts`，不使用 PUT/DELETE/PATCH 等方法：同一方法的路由注册在同一个文件，例如 `/login/user` 与 `/login/admin` 同为 POST，都放进 `post.ts`。
 - 后端入口不再统一导出 API 类型（不在 `packages/server/src/index.ts` 或 `src/api/index.ts` 汇总），前端导入类型必须指向具体模块路径。
-- 处理器文件导出自己的 `Router`，只注册模块内相对路径；模块 `index.ts` 使用子路由的 `routes()` 聚合，并用 `export type * from './types'` 暴露本模块类型。
+- 处理器文件导出自己的 `Router`，只注册模块内相对路径；模块 `index.ts` 创建 `Router` 时设置对应模块 `prefix`（如 `{ prefix: '/classify' }`），再用子路由的 `routes()` 聚合，并用 `export type * from './types'` 暴露本模块类型。
 - `src/api/index.ts` 统一设置 `${sys.config.apiPath}/v1` 前缀并聚合各业务路由；`src/index.ts` 依次挂载顶层 `router.routes()` 和 `router.allowedMethods()`，再进入静态资源与 404 中间件。
 - `allowedMethods()` 只在应用入口为顶层 API Router 挂载一次，不在子路由重复挂载。
 - 根据相邻接口选择 `ctx.request.body`、`ctx.request.xssBody` 或 `ctx.query`。
 - 成功响应使用 `{ code: 0, msg, data? }`；已知失败使用 `{ code: 1, msg }`。
+- 处理器书写习惯统一沿用：解析结果命名 `q`（`const q = xxxSchema.safeParse(ctx.request.body)`，query 用 `ctx.query`）；失败立即 `ctx.body = defineCheckError(q.error)` 并 `return`；`const xxx = new DbXxx({ ctx })` 实例化数据库类，用 `q.data`（单字段用 `q.data.id`）传参，先 `await` 再响应。
+- GET 请求 `ctx.query` 中的数字都是字符串，必须在 `schema.ts` 中用 `z.preprocess` 配合 `isEffectiveStrNumber` 显式转换为 `number` 并给出中文错误消息；可选数字字段把 `.optional()` 放在 `z.preprocess(...)` 之后。
 - 不手写与现有响应、中间件或权限模块重复的逻辑。
 - 密码、令牌、路径和权限处理必须复用 `@server/common`、`@server/utils` 或 `@server/config` 中已有能力。
 - 权限树中的 `methods`、`path` 必须与路由注册完全一致；不要保留不存在的路由，也不要用一个入口权限代替工作流中的其他接口权限。
@@ -47,7 +49,7 @@ description: 在 uxiu-template monorepo 模板中开发或修改 Node.js/Koa 后
 
 ## 新增模块
 
-- API 模块：创建或扩展 `src/api/v1/<module>`，同步 `schema.ts`、`types.ts`、按方法拆分的处理器和 `index.ts` 路由聚合。
+- API 模块：创建或扩展 `src/api/v1/<module>`，同步 `schema.ts`、`types.ts`、按 GET/POST 拆分的处理器和带模块 `prefix` 的 `index.ts` 路由聚合。
 - 数据库模块：放入 `src/db/modules/<module>`，必须包含 `schema.ts` 与 `types.ts`，从数据库聚合入口导出，API 不直接编写跨职责 SQL。
 - 公共类型：从各 API 模块 `types.ts` 导出，前端按 `@server/api/v1/<module>` 具体路径导入；不在后端入口统一导出类型。
 - 权限：逐项登记所有受保护路由，核对实际 HTTP 方法、`v1/` 路径、权限 ID 唯一性及管理员权限选择器展示。
