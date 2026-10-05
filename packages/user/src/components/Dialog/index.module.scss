@@ -1,0 +1,16 @@
+.container {
+	/* 全局 reset 清除了默认 margin，这里恢复居中 */
+	margin: auto;
+	padding: 20px;
+	border: 1px solid var(--color-border);
+	border-radius: 8px;
+	background-color: #fff;
+	color: var(--color-text);
+	outline: none;
+	box-shadow: 0 8px 24px rgb(17, 24, 39, 0.12);
+}
+
+/* 背景遮罩 */
+.container::backdrop {
+	background-color: rgb(17, 24, 39, 0.35);
+}

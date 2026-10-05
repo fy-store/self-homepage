@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import styles from './index.module.scss'
 
 export interface DialogProps {
 	isOpen?: boolean
@@ -63,7 +64,7 @@ export function Dialog({ defaultOpen, isOpen, onChange, children, ...rest }: Dia
 	}, [isControlled])
 
 	return (
-		<dialog ref={dialogRef} {...rest}>
+		<dialog className={styles['container']} ref={dialogRef} {...rest}>
 			{children}
 		</dialog>
 	)
