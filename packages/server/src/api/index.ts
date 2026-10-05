@@ -6,6 +6,7 @@ import { adminRouter } from './v1/admin'
 import { debugRouter } from './v1/debug'
 import { authorityRouter } from './v1/authority'
 import { configRouter } from './v1/config'
+import { classifyRouter } from './v1/classify'
 import { identitySession, verifyIdentityPermission } from './middleware'
 
 export const router = new Router({
@@ -19,5 +20,6 @@ router.use(
 	adminRouter.routes(),
 	debugRouter.routes(),
 	authorityRouter.routes(),
-	configRouter.routes()
+	configRouter.routes(),
+	classifyRouter.routes()
 )

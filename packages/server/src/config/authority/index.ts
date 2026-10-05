@@ -146,6 +146,48 @@ export const authorityTree = readonly<AuthorityTree>([
 		]
 	},
 	{
+		id: 'v1:classify',
+		name: '分类管理',
+		children: [
+			{
+				id: 'classify',
+				name: '分类管理菜单',
+				methods: null,
+				path: null
+			},
+			{
+				id: 'v1:classify:getList',
+				name: '获取分类列表',
+				methods: 'GET',
+				path: 'v1/classify/list'
+			},
+			{
+				id: 'v1:classify:getInfo',
+				name: '获取分类详情',
+				methods: 'GET',
+				path: 'v1/classify/info'
+			},
+			{
+				id: 'v1:classify:create',
+				name: '创建分类',
+				methods: 'POST',
+				path: 'v1/classify/create'
+			},
+			{
+				id: 'v1:classify:update',
+				name: '修改分类',
+				methods: 'POST',
+				path: 'v1/classify/update'
+			},
+			{
+				id: 'v1:classify:delete',
+				name: '删除分类',
+				methods: 'POST',
+				path: 'v1/classify/delete'
+			}
+		]
+	},
+	{
 		id: 'v1:apiClient',
 		name: 'API 客户端',
 		children: [
