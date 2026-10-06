@@ -26,10 +26,20 @@ export function Dialog({ defaultOpen, isOpen, onChange, children, ...rest }: Dia
 		const el = dialogRef.current
 		if (!el) return
 
-		if (openState && !el.open) {
-			el.showModal()
-		} else if (!openState && el.open) {
+		// 关闭动画结束后再真正 close
+		const handleAnimationEnd = () => {
+			el.classList.remove(styles['closing'])
 			el.close()
+		}
+
+		if (openState) {
+			el.classList.remove(styles['closing'])
+			if (!el.open) {
+				el.showModal()
+			}
+		} else if (el.open) {
+			el.classList.add(styles['closing'])
+			el.addEventListener('animationend', handleAnimationEnd, { once: true })
 		}
 
 		// 跳过首次初始化
@@ -41,6 +51,10 @@ export function Dialog({ defaultOpen, isOpen, onChange, children, ...rest }: Dia
 		if (openState) {
 			onChangeRef.current?.(openState)
 		}
+
+		return () => {
+			el.removeEventListener('animationend', handleAnimationEnd)
+		}
 	}, [openState])
 
 	// DOM → React 状态
@@ -48,18 +62,23 @@ export function Dialog({ defaultOpen, isOpen, onChange, children, ...rest }: Dia
 		const el = dialogRef.current
 		if (!el) return
 
-		const handleClose = () => {
+		// ESC 关闭：拦下默认行为，交给关闭动画处理
+		const handleCancel = (event: Event) => {
+			event.preventDefault()
+			// el.classList.remove(styles['closing'])
 			if (!isControlled) {
 				// 非受控：同步内部状态
 				setInnerOpen(false)
+			} else {
+				// 抛出事件由外面处理
+				onChangeRef.current?.(false)
 			}
-			onChangeRef.current?.(false)
 		}
 
-		el.addEventListener('close', handleClose)
+		el.addEventListener('cancel', handleCancel)
 
 		return () => {
-			el.removeEventListener('close', handleClose)
+			el.removeEventListener('cancel', handleCancel)
 		}
 	}, [isControlled])
 

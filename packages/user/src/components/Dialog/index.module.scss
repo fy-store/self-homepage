@@ -1,6 +1,6 @@
 .container {
 	/* 全局 reset 清除了默认 margin，这里恢复居中 */
-	margin: auto;
+	margin: 20% auto auto;
 	padding: 20px;
 	border: 1px solid var(--color-border);
 	border-radius: 8px;
@@ -8,6 +8,38 @@
 	color: var(--color-text);
 	outline: none;
 	box-shadow: 0 8px 24px rgb(17, 24, 39, 0.12);
+}
+
+// 打开动画
+.container[open] {
+	animation: dialogOpen 0.2s ease-in-out;
+}
+
+// 关闭动画（由 JS 在动画结束后再真正 close）
+.container.closing[open] {
+	animation: dialogClose 0.2s ease-in-out forwards;
+}
+
+@keyframes dialogOpen {
+	0% {
+		transform: scale(0.8);
+		opacity: 0;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+@keyframes dialogClose {
+	0% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(0.8);
+		opacity: 0;
+	}
 }
 
 /* 背景遮罩 */
