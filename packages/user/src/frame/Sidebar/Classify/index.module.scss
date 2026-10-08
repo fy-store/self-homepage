@@ -1,0 +1,10 @@
+.active {
+	color: var(--color-primary);
+}
+
+/* 去掉弹窗获得焦点时 antd 默认的蓝色轮廓 */
+.modal {
+	:global(.ant-modal:focus-visible) {
+		outline: none;
+	}
+}

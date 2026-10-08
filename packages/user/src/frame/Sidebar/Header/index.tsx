@@ -1,0 +1,19 @@
+import { useCurrentUserInfo } from '@/stores'
+
+export function Header() {
+	const currentUserInfo = useCurrentUserInfo()
+	const { code, data } = currentUserInfo.data ?? {}
+	return (
+		<div className='flex'>
+			<img className='w-50px h-50px mr-8px rounded-50% overflow-hidden' src='/favicon.svg' alt='' />
+			<div>
+				<h1 className='text-24px'>{code === 0 ? data!.name : <LoginButton />}</h1>
+				<div className='text-14px text-[var(--color-text-light)]'>{code === 0 ? data!.remark : '等待您的到来'}</div>
+			</div>
+		</div>
+	)
+}
+
+function LoginButton() {
+	return <div className='text-[var(--color-primary)] cursor-pointer'>登录</div>
+}

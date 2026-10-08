@@ -1,126 +1,47 @@
 import styles from './index.module.scss'
 import { Card } from '@/components/Card'
-
-function Header() {
-	return (
-		<div className='flex'>
-			<img className='w-50px h-50px mr-8px rounded-50% overflow-hidden' src='/favicon.svg' alt='' />
-			<div>
-				<h1 className='text-24px'>Navigation</h1>
-				<div className='text-16px text-[var(--color-text-light)]'>my navigation</div>
-			</div>
-		</div>
-	)
-}
+import { Classify } from './Classify'
+import { HomeOutlined, StarOutlined, HistoryOutlined } from '@ant-design/icons'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { Header } from './Header'
 
 function Nav() {
+	const navigate = useNavigate()
+	const location = useLocation()
 	return (
-		<div className='mt-16px'>
+		<div className='mt-16px text-15px'>
 			<div
+				onClick={() => navigate('/')}
 				className={`
 					h-50px line-height-50px pl-12px pr-12px cursor-pointer rounded-6px 
 					hover:bg-[var(--color-primary-light)] hover:text-[var(--color-primary)]
-					${styles['nav-item-active']}
+					${location.pathname === '/' ? styles['nav-item-active'] : ''}
 				`}
 			>
-				<span className=''></span>
-				<span className=''>home</span>
+				<HomeOutlined className='mr-5px' />
+				<span>我的首页</span>
 			</div>
 			<div
+				onClick={() => navigate('/collect')}
 				className={`
 					h-50px line-height-50px pl-12px pr-12px cursor-pointer rounded-6px
 					hover:bg-[var(--color-primary-light)] hover:text-[var(--color-primary)]
+					${location.pathname === '/collect' ? styles['nav-item-active'] : ''}
 				`}
 			>
-				<span className=''></span>
-				<span className=''>collection</span>
+				<StarOutlined className='mr-5px' />
+				<span>个人收藏</span>
 			</div>
 			<div
+				onClick={() => navigate('/recently')}
 				className={`
 					h-50px line-height-50px pl-12px pr-12px cursor-pointer rounded-6px 
 					hover:bg-[var(--color-primary-light)] hover:text-[var(--color-primary)]
+					${location.pathname === '/recently' ? styles['nav-item-active'] : ''}
 				`}
 			>
-				<span className=''></span>
-				<span className=''>recently used</span>
-			</div>
-		</div>
-	)
-}
-
-function Classify() {
-	return (
-		<div className='flex-1'>
-			<div
-				className={`
-					mt-24px flex justify-between items-center text-15px text-[var(--color-text-light)]
-				`}
-			>
-				<div>分类</div>
-				<div className='pl-12px pr-12px cursor-pointer hover:text-[var(--color-primary)] hover:scale-200 transition-all'>+</div>
-			</div>
-			<div className={`${styles['classify-container']} mt-8px`}>
-				<div
-					className={`
-						${styles['classify-item-active']}
-						h-50px line-height-50px pl-12px pr-12px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
-						hover:text-[var(--color-primary)] flex justify-between items-center
-					`}
-				>
-					<div className=''>
-						<span className=''></span>
-						<span className=''>dev</span>
-					</div>
-					<div className=''>10</div>
-				</div>
-				<div
-					className={`
-						h-50px line-height-50px pl-12px pr-12px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
-						hover:text-[var(--color-primary)] flex justify-between items-center
-					`}
-				>
-					<div className=''>
-						<span className=''></span>
-						<span className=''>dev</span>
-					</div>
-					<div className=''>10</div>
-				</div>
-				<div
-					className={`
-						h-50px line-height-50px pl-12px pr-12px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
-						hover:text-[var(--color-primary)] flex justify-between items-center
-					`}
-				>
-					<div className=''>
-						<span className=''></span>
-						<span className=''>dev</span>
-					</div>
-					<div className=''>10</div>
-				</div>
-				<div
-					className='
-						h-50px line-height-50px pl-12px pr-12px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
-						hover:text-[var(--color-primary)] flex justify-between items-center
-					'
-				>
-					<div className=''>
-						<span className=''></span>
-						<span className=''>dev</span>
-					</div>
-					<div className=''>10</div>
-				</div>
-				<div
-					className='
-						h-50px line-height-50px pl-12px pr-12px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
-						hover:text-[var(--color-primary)] flex justify-between items-center
-					'
-				>
-					<div className=''>
-						<span className=''></span>
-						<span className=''>dev</span>
-					</div>
-					<div className=''>10</div>
-				</div>
+				<HistoryOutlined className='mr-5px' />
+				<span>最近使用</span>
 			</div>
 		</div>
 	)
@@ -170,9 +91,14 @@ function Footer() {
 	)
 }
 
-export function Sidebar() {
+export interface SidebarProps {
+	className?: string
+}
+export function Sidebar({ className }: SidebarProps) {
 	return (
-		<div className='flex flex-col w-300px h-100% p-16px border-r-1px border-r-solid border-r-[var(--color-border)] bg-[var(--color-bg)] text-15px'>
+		<div
+			className={`min-h-100dvh flex flex-col shrink-0 w-300px h-100% p-16px border-r-1px border-r-solid border-r-[var(--color-border)] bg-[var(--color-bg)] text-15px ${className}`}
+		>
 			<Header />
 			<Nav />
 			<Classify />
