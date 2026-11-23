@@ -1,9 +1,10 @@
-import { account } from '@/api'
+// import { account } from '@/api'
 import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query'
 
 export const currentUserInfoQueryOptions = queryOptions({
 	queryKey: ['currentUserInfo'],
-	queryFn: () => account.getMyInfo(),
+	// queryFn: () => account.getMyInfo(),
+	queryFn: () => Promise.resolve({}),
 	staleTime: Infinity
 })
 

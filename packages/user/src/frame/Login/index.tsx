@@ -1,9 +1,9 @@
-import { account } from '@/api'
+// import { account } from '@/api'
 import { persistenceKeys } from '@/config'
 import { useRefreshCurrentUserInfo } from '@/stores'
 import { Form, Input, Modal, message } from 'antd'
 import { useState } from 'react'
-import type { LoginParams } from '@server/api/v1/account'
+// import type { LoginParams } from '@server/api/v1/account'
 
 export interface LoginProps {
 	isOpen: boolean
@@ -33,18 +33,18 @@ export function Login(props: LoginProps) {
 
 		setConfirmLoading(true)
 		try {
-			const res = await account.loginAdmin(values)
-			if (res.code !== 0) {
-				messageApi.error(res.msg)
-				return
-			}
-			if (res.data?.token) {
-				localStorage.setItem(persistenceKeys.token, res.data.token)
-			}
-			await refreshCurrentUserInfo()
-			messageApi.success(res.msg)
-			onChange(false)
-			form.resetFields()
+			// const res = await account.loginAdmin(values)
+			// if (res.code !== 0) {
+			// 	messageApi.error(res.msg)
+			// 	return
+			// }
+			// if (res.data?.token) {
+			// 	localStorage.setItem(persistenceKeys.token, res.data.token)
+			// }
+			// await refreshCurrentUserInfo()
+			// messageApi.success(res.msg)
+			// onChange(false)
+			// form.resetFields()
 		} finally {
 			setConfirmLoading(false)
 		}

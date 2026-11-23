@@ -8,7 +8,7 @@ import { bus } from './bus'
 
 Promise.resolve(init()).then(() => {
 	if (bus.has('inited')) {
-		bus.emitWait('inited')
+		bus.emit('inited')
 	}
 	createRoot(document.getElementById('root')!).render(
 		<StrictMode>

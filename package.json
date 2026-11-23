@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "description": "Vue 3 + Koa 3 管理系统模板",
   "scripts": {
-    "build": "pnpm -r build && tsx ./scripts/moveDist.ts",
+    "build": "pnpm -r build",
     "dev": "pnpm -r --parallel --stream dev",
     "start:dist": "cd ./dist && pnpm i && node src/index.js",
     "dev:dist": "cd ./dist && pnpm i && node --watch src/index.js",
