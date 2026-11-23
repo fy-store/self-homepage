@@ -1,4 +1,6 @@
 import { useCurrentUserInfo } from '@/stores'
+import { Login } from '@/frame/Login'
+import { useState } from 'react'
 
 export function Header() {
 	const currentUserInfo = useCurrentUserInfo()
@@ -15,5 +17,13 @@ export function Header() {
 }
 
 function LoginButton() {
-	return <div className='text-[var(--color-primary)] cursor-pointer'>登录</div>
+	const [isOpen, setIsOpen] = useState(false)
+	return (
+		<>
+			<div className='text-[var(--color-primary)] cursor-pointer' onClick={() => setIsOpen(true)}>
+				登录
+			</div>
+			<Login isOpen={isOpen} onChange={setIsOpen}></Login>
+		</>
+	)
 }

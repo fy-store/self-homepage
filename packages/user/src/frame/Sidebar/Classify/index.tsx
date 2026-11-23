@@ -7,7 +7,7 @@ export function Classify() {
 	return (
 		<>
 			<div className='flex-1'>
-				<div
+				{/* <div
 					className={`
 					mt-24px flex justify-between items-center text-15px text-[var(--color-text-light)]
 				`}
@@ -29,7 +29,7 @@ export function Classify() {
 						</div>
 						<div className=''>10</div>
 					</div>
-				</div>
+				</div> */}
 			</div>
 		</>
 	)

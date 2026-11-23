@@ -33,3 +33,9 @@ h6 {
 	font-weight: normal;
 	font-size: inherit;
 }
+
+// 自定义 ant design
+.ant-modal:focus-visible,
+.ant-modal-close {
+	outline: none;
+}

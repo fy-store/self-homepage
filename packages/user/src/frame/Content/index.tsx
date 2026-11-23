@@ -40,8 +40,23 @@ function Category(props: CategoryProps) {
 				<Card>
 					<div></div>
 					<div>
-						<div>github</div>
-						<div>code</div>
+						<div
+							className='
+								text-15px text-[var(--color-text)] cursor-pointer mr-6px mb-6px
+								text-[var(--color-text-light)]
+								hover:bg-[var(--color-primary-light)] hover:text-[var(--color-primary)]
+							'
+							onClick={() => {
+								window.open('https://github.com/')
+							}}
+						>
+							github
+						</div>
+						<div
+							className='text-15px text-[var(--color-text)] mr-6px mb-6px text-[var(--color-text-light)]'
+						>
+							open source code
+						</div>
 					</div>
 				</Card>
 			</div>

@@ -69,7 +69,7 @@ function Tags() {
 function Footer() {
 	return (
 		<Card className='mt-12px'>
-			<div
+			{/* <div
 				className='
 					line-height-32px pl-12px pr-12px pt-4px pb-4px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
 					hover:text-[var(--color-primary)] flex items-center
@@ -86,9 +86,39 @@ function Footer() {
 			>
 				<span className=''></span>
 				<span className=''>关于</span>
+			</div> */}
+			<div
+				className='
+					line-height-32px pl-12px pr-12px pt-4px pb-4px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
+					hover:text-[var(--color-primary)] flex items-center
+				'
+			>
+				<span className=''></span>
+				<span className='' onClick={toMail}>
+					946686638@qq.com 邮件反馈
+				</span>
+			</div>
+			<div
+				className='
+					line-height-32px pl-12px pr-12px pt-4px pb-4px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
+					hover:text-[var(--color-primary)] flex items-center
+				'
+			>
+				<span className=''></span>
+				<span className='' onClick={toIcp}>
+					粤ICP备2026181589号-1
+				</span>
 			</div>
 		</Card>
 	)
+}
+
+function toMail() {
+	window.open('mailto:946686638@qq.com')
+}
+
+function toIcp() {
+	window.open('https://beian.miit.gov.cn/')
 }
 
 export interface SidebarProps {
@@ -102,7 +132,7 @@ export function Sidebar({ className }: SidebarProps) {
 			<Header />
 			<Nav />
 			<Classify />
-			<Tags />
+			{/* <Tags /> */}
 			<Footer />
 		</div>
 	)
