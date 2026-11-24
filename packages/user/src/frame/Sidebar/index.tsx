@@ -68,7 +68,7 @@ function Tags() {
 
 function Footer() {
 	return (
-		<Card className='mt-12px'>
+		<Card className='mt-12px text-14px'>
 			{/* <div
 				className='
 					line-height-32px pl-12px pr-12px pt-4px pb-4px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
@@ -109,6 +109,17 @@ function Footer() {
 					粤ICP备2026181589号-1
 				</span>
 			</div>
+			<div
+				className='
+					line-height-32px pl-12px pr-12px pt-4px pb-4px cursor-pointer rounded-6px hover:bg-[var(--color-primary-light)] 
+					hover:text-[var(--color-primary)] flex items-center
+				'
+			>
+				<span className=''></span>
+				<span className='' onClick={toGongAn}>
+					粤公网安备44011802001720号
+				</span>
+			</div>
 		</Card>
 	)
 }
@@ -119,6 +130,10 @@ function toMail() {
 
 function toIcp() {
 	window.open('https://beian.miit.gov.cn/')
+}
+
+function toGongAn() {
+	window.open('https://beian.mps.gov.cn/#/query/webSearch?code=44011802001720')
 }
 
 export interface SidebarProps {
